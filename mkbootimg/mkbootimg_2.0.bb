@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=89aea4e17d99a7ca
 FILESEXTRAPATHS:prepend := "${WORKSPACE}/system/core:"
 SRC_URI = "file://mkbootimg"
 
-S = "${WORKDIR}/${BPN}"
+S = "${UNPACKDIR}/${BPN}"
 
 DEPENDS += "libmincrypt-native"
 
