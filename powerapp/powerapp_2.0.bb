@@ -38,10 +38,12 @@ EXTRA_OECONF:append:mdm9607 = " --with-basemachine=${BASEMACHINE}"
 EXTRA_OECONF:append:ar-sg1 = " --with-basemachine=${MACHINE}"
 EXTRA_OECONF:append:echo= " --with-basemachine=${BASEMACHINE}"
 EXTRA_OECONF:append:seraph = " --with-basemachine=${MACHINE}"
+EXTRA_OECONF:append:sdxlemur = " --with-basemachine=${MACHINE}"
 
 do_install:append() {
 
-    if ${@bb.utils.contains('MACHINE', 'seraph', 'true', 'false', d)}; then
+
+    if ${@bb.utils.contains_any('MACHINE', "seraph sdxlemur" , 'true', 'false', d)}; then
 
         # Move binaries to /usr/sbin
         if [ -d ${D}/sbin ]; then
